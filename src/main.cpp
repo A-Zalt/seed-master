@@ -2,8 +2,13 @@
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/UILayer.hpp>
 #include <Geode/modify/PauseLayer.hpp>
+#include <Geode/ui/OverlayManager.hpp>
+// #include <Geode/modify/CCScheduler.hpp>
+// #include <Geode/modify/GameObject.hpp>
 
 using namespace geode::prelude;
+// CCLabelBMFont* g_label;
+// int g_forwards = 0;
 
 $on_mod(Loaded) {
     listenForSettingChanges<float>("label-scale", [](float value) {
@@ -30,4 +35,31 @@ $on_mod(Loaded) {
         btn->setVisible(!value);
         menu->updateLayout();
     });
+    // g_label = CCLabelBMFont::create("test", "chatFont.fnt");
+    // g_label->setScale(0.5);
+    // g_label->setPosition({15, 15});
+    // g_label->setAnchorPoint({0, 1});
+    // geode::OverlayManager::get()->addChild(g_label);
 }
+// class $modify(SMScheduler, cocos2d::CCScheduler) {
+//     void update(float dt) {
+//         cocos2d::CCScheduler::update(dt);
+//         if (g_label) {
+//             g_label->setString(fmt::format("Secondary Seed: {}\nTertiary Seed: {} ({})", 
+//             *reinterpret_cast<uint64_t*>(geode::base::get() + 0x6c2ef8), 
+//             *reinterpret_cast<uint64_t*>(geode::base::get() + 0x6c2ee0),
+//             g_forwards
+//             ).c_str());
+//         }
+//     }
+// };
+// class $modify(SMGameObject, GameObject) {
+//     void commonSetup() {
+//         GameObject::commonSetup();
+//         g_forwards++;
+//     }
+//     void resetObject() {
+//         GameObject::resetObject();
+//         g_forwards++;
+//     }
+// };

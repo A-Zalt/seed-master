@@ -8,11 +8,14 @@
 	},
 	"id": "antimatter.seed-master",
 	"name": "Seed Master",
-	"version": "v1.0.1",
+	"version": "v1.1.0",
 	"developer": "AntiMatter",
 	"description": "Tools for RNG manipulation",
 	"dependencies": {
 		"geode.node-ids": ">=v1.20.0"
+	},
+	"links": {
+		"source": "https://github.com/A-Zalt/seed-master"
 	},
 	"resources": {
 		"sprites": [
@@ -21,14 +24,19 @@
 	},
 	"tags": ["gameplay", "cheat", "offline"],
 	"settings": {
+		"t-primary": {
+			"type": "title",
+			"name": "Primary Seed",
+			"description": "These settings control the primary seed, which affects Random Triggers, AdvRand Triggers, Spawn Triggers and random target group object selection in triggers such as Move"
+		},
 		"force-seed": {
-			"name": "Force Seed",
+			"name": "Force Primary Seed",
 			"description": "Forces a specific random seed",
 			"type": "bool",
 			"default": false
 		},
 		"seed": {
-			"name": "Seed",
+			"name": "Primary Seed",
 			"description": "The random seed to be forced at the start of every attempt. If it exceeds 18,446,744,073,709,551,615 the value will be set to 0",
 			"type": "string",
 			"default": "0",
@@ -36,21 +44,105 @@
 		},
 		"consistent-checkpoint-seed": {
 			"name": "Consistent Checkpoint Seed",
-			"description": "If Force Seed and this option are enabled, the seed value forced at checkpoints will be the same value as when the checkpoint was created/activated, not the seed value at the start of the attempt",
+			"description": "If Force Seed and this option are enabled, the primary seed value forced at checkpoints will be the same value as when the checkpoint was created/activated, not the seed value at the start of the attempt",
 			"type": "bool",
 			"default": true
 		},
 		"show-seed": {
-			"name": "Show Seed",
+			"name": "Show Primary Seed",
 			"description": "Displays your current seed during gameplay",
 			"type": "bool",
 			"default": false
 		},
 		"show-starting-seed": {
-			"name": "Show Starting Seed",
+			"name": "Show Starting Primary Seed",
 			"description": "Displays the seed at the start of the current attempt, as well as the seed at the start of the current checkpoint (if applicable)",
 			"type": "bool",
 			"default": false
+		},
+		"seed-generation": {
+			"name": "Primary Seed Generation",
+			"description": "Change the way seeds are generated.\n\n\"Unchanged\" makes the seed generation unaffected.\n\n\"Vanilla\" forces the seed generation to be the same as in the unmodified game, overriding Silicate's behavior of generating 64-bit seeds.\n\n\"64-bit\" uses the same algorithm as vanilla, but stored as a 64-bit number.\n\n\"Geode\" uses the RNG util in Geode to generate the seed.",
+			"type": "string",
+			"one-of": ["Unchanged", "Vanilla", "64-bit", "Geode"],
+			"default": "Vanilla"
+		},
+		"t-secondary": {
+			"type": "title",
+			"name": "Secondary Seed",
+			"description": "These settings control the secondary seed, which affects the big float array used by Area Triggers and Advanced Follow Triggers, as well as random target group object selection for Teleport Triggers."
+		},
+		"force-secondary-seed": {
+			"name": "Force Secondary Seed",
+			"description": "Forces a specific secondary seed",
+			"type": "bool",
+			"default": false
+		},
+		"secondary-seed": {
+			"name": "Secondary Seed",
+			"description": "The secondary seed to be forced at the start of every attempt. If it exceeds 18,446,744,073,709,551,615 the value will be set to 0",
+			"type": "string",
+			"default": "0",
+			"match": "^[0-9]{1,20}$"
+		},
+		"consistent-secondary-seed": {
+			"name": "Consistent Secondary Seed",
+			"description": "If Force Secondary Seed and this option are enabled, the secondary seed value forced at checkpoints will be the same value as when the checkpoint was created/activated.\n\nNote: you should not need this option unless the level you're playing uses teleport triggers with random targets",
+			"type": "bool",
+			"default": true
+		},
+		"show-secondary-seed": {
+			"name": "Show Secondary Seed",
+			"description": "Displays the current secondary seed during gameplay",
+			"type": "bool",
+			"default": false
+		},
+		"show-starting-secondary-seed": {
+			"name": "Show Starting Secondary Seed",
+			"description": "Displays the secondary seed at the start of the current attempt\n\nNote: the seed will never change during gameplay unless the level uses teleport triggers with random targets",
+			"type": "bool",
+			"default": false
+		},
+		"t-tertiary": {
+			"type": "title",
+			"name": "Tertiary Seed",
+			"description": "These settings control the tertiary seed, which affects the variance values for all GameObjects that are used by Area Triggers and Advanced Follow Triggers."
+		},
+		"force-tertiary-seed": {
+			"name": "Force Tertiary Seed",
+			"description": "Forces a specific tertiary seed",
+			"type": "bool",
+			"default": false
+		},
+		"tertiary-seed": {
+			"name": "Tertiary Seed",
+			"description": "The tertiary seed to be forced at the start of every attempt. If it exceeds 18,446,744,073,709,551,615 the value will be set to 0",
+			"type": "string",
+			"default": "0",
+			"match": "^[0-9]{1,20}$"
+		},
+		"consistent-tertiary-seed": {
+			"name": "Consistent Tertiary Seed",
+			"description": "If Force Tertiary Seed and this option are enabled, the tertiary seed value forced at checkpoints will be the same value as when the checkpoint was created/activated",
+			"type": "bool",
+			"default": true
+		},
+		"show-tertiary-seed": {
+			"name": "Show Tertiary Seed",
+			"description": "Displays your current tertiary seed during gameplay",
+			"type": "bool",
+			"default": false
+		},
+		"show-starting-tertiary-seed": {
+			"name": "Show Starting Tertiary Seed",
+			"description": "Displays the tertiary seed at the start of the current attempt",
+			"type": "bool",
+			"default": false
+		},
+		"t-misc": {
+			"type": "title",
+			"name": "Misc",
+			"description": "These settings control anything else not covered by the other categories"
 		},
 		"label-scale": {
 			"name": "Label Scale",
@@ -76,13 +168,6 @@
 				"slider": true,
 				"slider-step": 5
 			}
-		},
-		"seed-generation": {
-			"name": "Seed Generation",
-			"description": "Change the way seeds are generated.\n\n\"Unchanged\" makes the seed generation unaffected.\n\n\"Vanilla\" forces the seed generation to be the same as in the unmodified game, overriding Silicate's behavior of generating 64-bit seeds.\n\n\"Vanilla (64-bit)\" uses the same algorithm as vanilla, but stored as a 64-bit number.\n\n\"Geode\" uses the RNG util in Geode to generate the seed.",
-			"type": "string",
-			"one-of": ["Unchanged", "Vanilla", "Vanilla (64-bit)", "Geode"],
-			"default": "Vanilla"
 		},
 		"hide-settings-button": {
 			"name": "Hide Settings Button",
