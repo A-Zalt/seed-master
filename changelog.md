@@ -1,3 +1,7 @@
+# 1.2.1
+- Vanilla (64-bit) seed generation option will now correctly migrate to 64-bit
+- Use the PauseLayer m_mainLayer field instead of getChildByID("main-layer")
+
 # 1.2.0
 - updated to GD 2.2091 (thanks hiimjasmine00 for finding the addresses of secondary and tertiary seed on all platforms)
 
