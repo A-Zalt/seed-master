@@ -18,7 +18,7 @@ class $modify(SMPauseLayer, PauseLayer) {
             circleSprite->setScale(0.6f);
             sprite->setScale(0.9f);
             auto button = CCMenuItemSpriteExtra::create(circleSprite, this, menu_selector(SMPauseLayer::onModSettings));
-            auto menu = getChildByID("main-layer")->getChildByID("left-button-menu");
+            auto menu = m_mainLayer->getChildByID("left-button-menu");
             menu->addChild(button);
             button->setID("settings-button"_spr);
             button->setPosition({50, 50});
