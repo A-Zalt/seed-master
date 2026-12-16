@@ -10,8 +10,8 @@ using namespace geode::prelude;
 // CCLabelBMFont* g_label;
 
 $on_mod(Loaded) {
-    if (getSettingValue<std::string>("seed-generation") == "Vanilla (64-bit)") {
-        Mod::get()->setSettingValue("seed-generation", "64-bit");
+    if (Mod::get()->getSettingValue<std::string>("seed-generation") == "Vanilla (64-bit)") {
+        Mod::get()->setSettingValue<std::string>("seed-generation", "64-bit");
     }
     listenForSettingChanges<float>("label-scale", [](float value) {
         auto layer = PlayLayer::get();
