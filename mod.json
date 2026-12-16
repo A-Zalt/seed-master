@@ -1,14 +1,14 @@
 {
-	"geode": "5.7.1",
+	"geode": "6.1.0",
 	"gd": {
-		"win": "2.2081",
-		"android": "2.2081",
-		"mac": "2.2081",
-		"ios": "2.2081"
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
 	},
 	"id": "antimatter.seed-master",
 	"name": "Seed Master",
-	"version": "v1.1.0",
+	"version": "v1.2.0",
 	"developer": "AntiMatter",
 	"description": "Tools for RNG manipulation",
 	"dependencies": {
@@ -62,7 +62,7 @@
 		},
 		"seed-generation": {
 			"name": "Primary Seed Generation",
-			"description": "Change the way seeds are generated.\n\n\"Unchanged\" makes the seed generation unaffected.\n\n\"Vanilla\" forces the seed generation to be the same as in the unmodified game, overriding Silicate's behavior of generating 64-bit seeds.\n\n\"64-bit\" uses the same algorithm as vanilla, but stored as a 64-bit number.\n\n\"Geode\" uses the RNG util in Geode to generate the seed.",
+			"description": "Changes the way seeds are generated.\n\n\"Unchanged\" makes the seed generation unaffected.\n\n\"Vanilla\" forces the seed generation to be the same as in the unmodified game, overriding Silicate's behavior of generating 64-bit seeds.\n\n\"64-bit\" uses the same algorithm as vanilla, but stored as a 64-bit number.\n\n\"Geode\" uses the RNG util in Geode to generate the seed.",
 			"type": "string",
 			"one-of": ["Unchanged", "Vanilla", "64-bit", "Geode"],
 			"default": "Vanilla"

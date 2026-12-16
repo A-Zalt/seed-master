@@ -8,7 +8,6 @@
 
 using namespace geode::prelude;
 // CCLabelBMFont* g_label;
-// int g_forwards = 0;
 
 $on_mod(Loaded) {
     listenForSettingChanges<float>("label-scale", [](float value) {
@@ -51,15 +50,5 @@ $on_mod(Loaded) {
 //             g_forwards
 //             ).c_str());
 //         }
-//     }
-// };
-// class $modify(SMGameObject, GameObject) {
-//     void commonSetup() {
-//         GameObject::commonSetup();
-//         g_forwards++;
-//     }
-//     void resetObject() {
-//         GameObject::resetObject();
-//         g_forwards++;
 //     }
 // };

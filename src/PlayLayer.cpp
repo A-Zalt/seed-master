@@ -1,25 +1,15 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/CheckpointObject.hpp>
+// #include <Geode/modify/GameObject.hpp>
 #include <Geode/utils/general.hpp>
-#include <Geode/utils/string.hpp>
 #include <Geode/utils/random.hpp>
 #include <time.h>
 #include "Utils.hpp"
 
 using namespace geode::prelude;
 // #include <geode.custom-keybinds/include/Keybinds.hpp>
-
-template <geode::utils::string::ConstexprString S, typename T>
-T const& getSettingFast() {
-    static T value = (
-        listenForSettingChanges<T>(S.data(), [](T val) {
-            value = std::move(val);
-        }),
-        getMod()->getSettingValue<T>(S.data())
-    );
-    return value;
-}
+// uint64_t g_forwards = 0;
 
 class $modify(SMCheckpointObject, CheckpointObject) {
     struct Fields {
@@ -35,14 +25,16 @@ class $modify(SMPlayLayer, PlayLayer) {
         uint64_t m_startSeed;
         uint64_t m_startSeed2;
         uint64_t m_startSeed3;
+        // uint64_t m_startF3;
         uint64_t m_startSeedCheckpoint;
         uint64_t m_startSeed2Checkpoint;
         uint64_t m_startSeed3Checkpoint;
+        // uint64_t m_startF3Checkpoint;
         bool m_hasCheckpoint;
     };
 
-	bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+	bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
         if (m_uiLayer) {
             auto mod = Mod::get();
             auto winSize = CCDirector::sharedDirector()->getWinSize();
@@ -58,6 +50,7 @@ class $modify(SMPlayLayer, PlayLayer) {
         m_fields->m_hasCheckpoint = false;
         return true;
     }
+    // TODO: fix bug where the seed still overwrites when restarting before attempt 1 load
     void loadDefaultColors() {
         PlayLayer::loadDefaultColors();
         auto mod = Mod::get();
@@ -164,3 +157,16 @@ class $modify(SMPlayLayer, PlayLayer) {
         m_fields->m_startSeed3Checkpoint = getTertiarySeed();
     }
 };
+
+// class $modify(SMGameObject, GameObject) {
+//     void commonSetup() {
+//         GameObject::commonSetup();
+//         geode::log::info("GameObject::commonSetup() ~ ID {} ~ X {} Y {} ~ Var {} ~", this->m_objectID, this->getPositionX(), this->getPositionY(), this->m_varianceIndex);
+//         // g_forwards++;
+//     }
+//     void resetObject() {
+//         GameObject::resetObject();
+//         geode::log::info("GameObject::resetObject() ~ ID {} ~ X {} Y {} ~ Var {} ~", this->m_objectID, this->getPositionX(), this->getPositionY(), this->m_varianceIndex);
+//         // g_forwards++;
+//     }
+// };

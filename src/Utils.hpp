@@ -1,7 +1,20 @@
 #include <Geode/Geode.hpp>
+#include <Geode/utils/string.hpp>
 
-#define SECONDARY_SEED GEODE_WINDOWS(0x6c2ef8) GEODE_ANDROID64(0x1242da0) GEODE_ANDROID32(0xad68b8) GEODE_ARM_MAC(0x8b62b8) GEODE_INTEL_MAC(0x99f028) GEODE_IOS(0x86c9d8)
-#define TERTIARY_SEED GEODE_WINDOWS(0x6c2ee0) GEODE_ANDROID64(0x1242080) GEODE_ANDROID32(0xad5cb8) GEODE_ARM_MAC(0x8ba040) GEODE_INTEL_MAC(0x9a2ca8) GEODE_IOS(0x86d518)
+#define SECONDARY_SEED GEODE_WINDOWS(0x90bff0) GEODE_ANDROID32(0xd2c3f8) GEODE_ANDROID64(0x155d2c0) GEODE_ARM_MAC(0xace4e8) GEODE_INTEL_MAC(0xbe12a0) GEODE_IOS(0x9f5858)
+#define TERTIARY_SEED GEODE_WINDOWS(0x90bfd8) GEODE_ANDROID32(0xd2b880) GEODE_ANDROID64(0x155c680) GEODE_ARM_MAC(0xad2f80) GEODE_INTEL_MAC(0xbe5c38) GEODE_IOS(0x9f63d8)
+
+using namespace geode::prelude;
+template <geode::utils::string::ConstexprString S, typename T>
+T const& getSettingFast() {
+    static T value = (
+        listenForSettingChanges<T>(S.data(), [](T val) {
+            value = std::move(val);
+        }),
+        getMod()->getSettingValue<T>(S.data())
+    );
+    return value;
+}
 
 uint64_t getSecondarySeed() {
     return *reinterpret_cast<uint64_t*>(geode::base::get() + SECONDARY_SEED);
